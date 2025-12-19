@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaspi Demo</title>
+
+<style>
+:root{
+  --red:#e30613;
+  --bg:#f5f5f5;
+  --card:#fff;
+  --text:#000;
+}
+.dark{
+  --bg:#121212;
+  --card:#1e1e1e;
+  --text:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:var(--bg);color:var(--text)}
+
+header{
+  background:var(--red);
+  color:#fff;
+  padding:10px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  align-items:center;
+}
+.logo{font-size:22px;font-weight:bold}
+#balance{font-weight:bold}
+header button{
+  background:none;border:none;color:#fff;
+  font-size:18px;margin-left:8px;cursor:pointer;
+}
+
+section{padding:20px}
+.hidden{display:none}
+
+/* HOME */
+.services{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:15px;
+}
+.card{
+  background:var(--card);
+  padding:15px;
+  border-radius:12px;
+  text-align:center;
+  cursor:pointer;
+}
+.card span{font-size:35px}
+
+/* SEARCH */
+.search-box{margin:15px 0}
+.search-box input{
+  width:100%;
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:15px;
+}
+.product{
+  background:var(--card);
+  padding:10px;
+  border-radius:12px;
+}
+.product img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:8px;
+}
+.product-name{margin:6px 0;font-weight:bold}
+.price{color:var(--red);font-weight:bold}
+.product button{
+  width:100%;
+  padding:8px;
+  background:var(--red);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+}
+
+/* BOX */
+.box{
+  max-width:350px;
+  margin:40px auto;
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+}
+.box input,.box button{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+}
+.box button{
+  background:var(--red);
+  color:#fff;
+  border:none;
+  border-radius:6px;
+}
+
+/* CART */
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  background:var(--card);
+  padding:10px;
+  border-radius:8px;
+  margin-bottom:10px;
+}
+
+@media(max-width:600px){
+  header{flex-direction:column;gap:8px}
+}
+
+.history-item{
+  background:var(--bg);
+  padding:8px;
+  margin-top:6px;
+  border-radius:6px;
+  font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">KASPI</div>
+  <div id="balance">Баланс: 100 000 ₸</div>
+  <div>
+    <button onclick="show('home')">🏠</button>
+    <button onclick="show('shop')">🛍</button>
+    <button onclick="show('cart')">🛒 <span id="count">0</span></button>
+    <button onclick="toggleDark()">🌙</button>
+  </div>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="services">
+    <div class="card" onclick="show('shop')"><span>🛍</span><p>Магазин</p></div>
+    <div class="card" onclick="show('credit')"><span>💳</span><p>Кредит</p></div>
+    <div class="card" onclick="show('transfer')"><span>💸</span><p>Ақша аудару</p></div>
+    <div class="card" onclick="show('qr')"><span>📱</span><p>QR код</p></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="hidden">
+  <h2>Kaspi Магазин</h2>
+
+  <div class="search-box">
+    <input id="search" placeholder="Іздеу..." onkeyup="searchProduct()">
+  </div>
+
+  <div class="products">
+
+    <div class="product" data-name="iphone">
+      <img src="https://images.pexels.com/photos/788946/pexels-photo-788946.jpeg">
+      <div class="product-name">iPhone 14</div>
+      <div class="price">450 000 ₸</div>
+       <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+      <button onclick="addToCart(450000)">Себетке</button>
+       <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+    </div>
+
+    <div class="product" data-name="samsung">
+      <img src="https://images.pexels.com/photos/404280/pexels-photo-404280.jpeg">
+      <div class="product-name">Samsung S23</div>
+      <div class="price">380 000 ₸</div>
+       <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+      <button onclick="addToCart(380000)">Себетке</button>
+       <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+    </div>
+
+    <div class="product" data-name="macbook">
+      <img src="https://images.pexels.com/photos/18105/pexels-photo.jpg">
+      <div class="product-name">MacBook Air</div>
+      <div class="price">650 000 ₸</div>
+       <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+      <button onclick="addToCart(650000)">Себетке</button>
+       <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+    </div>
+
+    <div class="product" data-name="airpods">
+      <img src="https://images.pexels.com/photos/3394665/pexels-photo-3394665.jpeg">
+      <div class="product-name">AirPods</div>
+      <div class="price">95 000 ₸</div>
+       <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+      <button onclick="addToCart(95000)">Себетке</button>
+       <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+    </div>
+
+    <div class="product" data-name="xiaomi">
+  <img src="https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg">
+  <div class="product-name">Xiaomi Redmi Note 13</div>
+  <div class="price">160 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(160000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="oppo">
+  <img src="https://images.pexels.com/photos/1440727/pexels-photo-1440727.jpeg">
+  <div class="product-name">Oppo Reno</div>
+  <div class="price">210 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(210000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="headphones">
+  <img src="https://images.pexels.com/photos/3394650/pexels-photo-3394650.jpeg">
+  <div class="product-name">Sony Headphones</div>
+  <div class="price">85 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(85000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="keyboard">
+  <img src="https://images.pexels.com/photos/2115217/pexels-photo-2115217.jpeg">
+  <div class="product-name">Mechanical Keyboard</div>
+  <div class="price">45 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(45000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="mouse">
+  <img src="https://images.pexels.com/photos/5082566/pexels-photo-5082566.jpeg">
+  <div class="product-name">Gaming Mouse</div>
+  <div class="price">25 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(25000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="watch">
+  <img src="https://images.pexels.com/photos/190819/pexels-photo-190819.jpeg">
+  <div class="product-name">Smart Watch</div>
+  <div class="price">70 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(70000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="tv">
+  <img src="https://images.pexels.com/photos/572190/pexels-photo-572190.jpeg">
+  <div class="product-name">Samsung Smart TV</div>
+  <div class="price">420 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(420000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="ps5">
+  <img src="https://images.pexels.com/photos/3945667/pexels-photo-3945667.jpeg">
+  <div class="product-name">PlayStation 5</div>
+  <div class="price">390 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(390000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="ipad">
+  <img src="https://images.pexels.com/photos/1334597/pexels-photo-1334597.jpeg">
+  <div class="product-name">iPad Pro</div>
+  <div class="price">520 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(520000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="tablet">
+  <img src="https://images.pexels.com/photos/110473/pexels-photo-110473.jpeg">
+  <div class="product-name">Samsung Tablet</div>
+  <div class="price">260 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(260000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="monitor">
+  <img src="https://images.pexels.com/photos/1714208/pexels-photo-1714208.jpeg">
+  <div class="product-name">LG Monitor 27"</div>
+  <div class="price">180 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(180000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="camera">
+  <img src="https://images.pexels.com/photos/212372/pexels-photo-212372.jpeg">
+  <div class="product-name">Canon Camera</div>
+  <div class="price">490 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(490000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="printer">
+  <img src="https://images.pexels.com/photos/4792726/pexels-photo-4792726.jpeg">
+  <div class="product-name">HP Printer</div>
+  <div class="price">140 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(140000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="router">
+  <img src="https://images.pexels.com/photos/4219884/pexels-photo-4219884.jpeg">
+  <div class="product-name">Wi-Fi Router</div>
+  <div class="price">55 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(55000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="speaker">
+  <img src="https://images.pexels.com/photos/63703/pexels-photo-63703.jpeg">
+  <div class="product-name">Bluetooth Speaker</div>
+  <div class="price">65 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(65000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="powerbank">
+  <img src="https://images.pexels.com/photos/4526407/pexels-photo-4526407.jpeg">
+  <div class="product-name">Power Bank</div>
+  <div class="price">30 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(30000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="chair">
+  <img src="https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg">
+  <div class="product-name">Gaming Chair</div>
+  <div class="price">220 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(220000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+<div class="product" data-name="desk">
+  <img src="https://images.pexels.com/photos/245032/pexels-photo-245032.jpeg">
+  <div class="product-name">Computer Desk</div>
+  <div class="price">180 000 ₸</div>
+   <div class="rating">
+    <span onclick="rate(this,1)">⭐</span>
+    <span onclick="rate(this,2)">⭐</span>
+    <span onclick="rate(this,3)">⭐</span>
+    <span onclick="rate(this,4)">⭐</span>
+    <span onclick="rate(this,5)">⭐</span>
+    <small class="rate-text">Бағала</small>
+  </div>
+  <button onclick="addToCart(180000)">Себетке</button>
+   <div class="comments">
+    <input placeholder="Комментарий жаз..." onkeydown="addComment(event,this)">
+    <div class="comment-list"></div>
+  </div>
+</div>
+
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart" class="hidden">
+  <h2>Себет</h2>
+  <div id="cartItems"></div>
+  <button onclick="payCart()">Төлеу</button>
+</section>
+
+<!-- CREDIT -->
+<section id="credit" class="hidden">
+  <div class="box">
+    <h2>Кредит алу</h2>
+    <input type="number" id="creditAmount" placeholder="Сома ₸">
+    <button onclick="takeCredit()">Кредит алу</button>
+  </div>
+</section>
+
+<!-- TRANSFER -->
+<section id="transfer" class="hidden">
+  <div class="box">
+    <h2>Ақша аудару</h2>
+
+    <input id="phone" placeholder="Телефон нөмірі">
+    <input type="number" id="amount" placeholder="Сома ₸">
+
+    <button onclick="sendMoney()">Аудару</button>
+
+    <h3>Аударым тарихы</h3>
+    <div id="history"></div>
+  </div>
+</section>
+
+<!-- QR -->
+<section id="qr" class="hidden">
+  <div class="box">
+    <h2>Kaspi QR</h2>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=KASPI_5000">
+    <p>Сома: 5 000 ₸</p>
+    <button onclick="payQR()">Төлеу</button>
+  </div>
+</section>
+
+<script>
+let balance=100000;
+let cartTotal=0;
+let cartCount=0;
+
+function updateBalance(){
+  balanceEl.innerText="Баланс: "+balance.toLocaleString()+" ₸";
+}
+const balanceEl=document.getElementById("balance");
+updateBalance();
+
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+function toggleDark(){
+  document.body.classList.toggle("dark");
+}
+
+function addToCart(price){
+  cartTotal+=price;
+  cartCount++;
+  count.innerText=cartCount;
+  cartItems.innerHTML=
+    `<div class="cart-item">
+      <span>Тауарлар</span>
+      <span>${cartTotal.toLocaleString()} ₸</span>
+    </div>`;
+}
+
+function payCart(){
+  if(balance>=cartTotal){
+    balance-=cartTotal;
+    cartTotal=0;cartCount=0;
+    count.innerText=0;
+    cartItems.innerHTML="";
+    updateBalance();
+    alert("Сатып алу сәтті өтті");
+    show('home');
+  }else alert("Баланс жеткіліксіз");
+}
+
+function takeCredit(){
+  let a=Number(creditAmount.value);
+  if(a>0){
+    balance+=a;
+    updateBalance();
+    alert("Кредит алынды");
+    show('home');
+  }
+}
+
+let transfers = [];
+
+function sendMoney(){
+  let to = phone.value;
+  let a = Number(amount.value);
+
+  if(to==="" || a<=0){
+    alert("Мәліметтерді толтыр");
+    return;
+  }
+
+  if(balance >= a){
+    balance -= a;
+    updateBalance();
+
+    let time = new Date().toLocaleString();
+    transfers.unshift({
+      to: to,
+      amount: a,
+      time: time
+    });
+
+    renderHistory();
+
+    alert("Ақша аударылды");
+    phone.value="";
+    amount.value="";
+  }else{
+    alert("Баланс жеткіліксіз");
+  }
+}
+
+function renderHistory(){
+  history.innerHTML="";
+  transfers.forEach(t=>{
+    history.innerHTML += `
+      <div class="history-item">
+        👤 <b>${t.to}</b><br>
+        💸 ${t.amount.toLocaleString()} ₸<br>
+        ⏰ ${t.time}
+      </div>
+    `;
+  });
+}
+
+function payQR(){
+  if(balance>=5000){
+    balance-=5000;
+    updateBalance();
+    alert("QR төлем өтті");
+    show('home');
+  }else alert("Баланс жеткіліксіз");
+}
+
+function searchProduct(){
+  let q=search.value.toLowerCase();
+  document.querySelectorAll(".product").forEach(p=>{
+    p.style.display=p.dataset.name.includes(q)?"block":"none";
+  });
+}
+</script>
+
+</body>
+</html>
